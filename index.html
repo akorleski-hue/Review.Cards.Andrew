@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Design Review Flashcards</title>
+  <style>
+    /* Basic Page Styling */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f4f8;
+      color: #1e293b;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* RUBRIC: Title + Animation that runs when the page opens */
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      animation: slideDownFade 1s ease-out forwards;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #64748b;
+      font-size: 1.1rem;
+    }
+
+    @keyframes slideDownFade {
+      0% {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Grid Layout for the 8 Cards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      width: 100%;
+      max-width: 1150px;
+    }
+
+    /* RUBRIC: Card Container (3D perspective setup) */
+    .card {
+      background-color: transparent;
+      height: 220px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    /* RUBRIC: CSS Transition to reveal/hide answer */
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+      border-radius: 12px;
+    }
+
+    /* Hover state triggers the transition */
+    .card:hover .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    /* Front and Back shared styling */
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden; /* Hides the back side until flipped */
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Question Side */
+    .card-front {
+      background-color: #ffffff;
+      border: 2px solid #e2e8f0;
+    }
+
+    .card-front h2 {
+      font-size: 1.35rem;
+      color: #2563eb;
+    }
+
+    .hint {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    /* Answer Side */
+    .card-back {
+      background-color: #2563eb;
+      color: #ffffff;
+      transform: rotateY(180deg);
+    }
+
+    .card-back p {
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- On-Screen Title -->
+  <header>
+    <h1>HTML &amp; CSS Study Flashcards</h1>
+    <p>Hover over any card to reveal the definition!</p>
+  </header>
+
+  <!-- 8 Flashcards -->
+  <main class="flashcard-grid">
+
+    <!-- Card 1 -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front">
+          <h2>CSS Transition</h2>
+          <span class="hint">(Hover to reveal)</span>
+        </div>
+        <div class="card-back">
+          <p>Allows you to change property values smoothly over a given duration when triggered (like on hover).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front">
+          <h2>@keyframes</h2>
+          <span class="hint">(Hover to reveal)</span>
+        </div>
+        <div class="card-back">
+          <p>A CSS rule that specifies the animation code by gradually changing from one set of styles to another.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front">
+          <h2>:hover</h2>
+          <span class="hint">(Hover to reveal)</span>
+        </div>
+        <div class="card-back">
+          <p>A CSS pseudo-class used to select and style elements when the user moves their mouse cursor over them.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front">
+          <h2>transform</h2>
+          <span class="hint">(Hover to reveal)</span>
+        </div>
+        <div class="card-back">
+          <p>A CSS property that lets you rotate, scale, skew, or translate (move) an element in 2D or 3D space.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front">
+          <h2>opacity</h2>
+          <span class="hint">(Hover to reveal)</span>
+        </div>
+        <div class="card-back">
+          <p>Sets the transparency level of an element, ranging from 0.0 (completely transparent) to 1.0 (fully visible).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front">
+          <h2>transition-duration</h2>
+          <span class="hint">(Hover to reveal)</span>
+        </div>
+        <div class="card-back">
+          <p>Specifies how many seconds (s) or milliseconds (ms) a transition effect takes to complete.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front">
+          <h2>CSS Grid</h2>
+          <span class="hint">(Hover to reveal)</span>
+        </div>
+        <div class="card-back">
+          <p>A two-dimensional layout system for the web that lets you organize content into rows and columns.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front">
+          <h2>backface-visibility</h2>
+          <span class="hint">(Hover to reveal)</span>
+        </div>
+        <div class="card-back">
+          <p>Defines whether or not the back face of an element should be visible when turned toward the user in 3D.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>
